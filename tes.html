@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Portofolio | Component-Based Vue 3</title>
+    <!-- Tailwind CSS + Google Fonts + Font Awesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Vue 3 Global build -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+        .hover-lift {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+        }
+        .skill-badge {
+            transition: all 0.2s;
+        }
+        .skill-badge:hover {
+            transform: scale(1.03);
+            background-color: #1e293b;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div id="app"></div>
+
+    <script>
+        const { createApp, ref, reactive, computed, onMounted } = Vue;
+
+        // ==================== KOMPONEN NAVBAR ====================
+        const Navbar = {
+            props: ['sections'],
+            emits: ['close-mobile'],
+            setup(props, { emit }) {
+                const mobileOpen = ref(false);
+                const toggleMobile = () => {
+                    mobileOpen.value = !mobileOpen.value;
+                };
+                const closeMenu = () => {
+                    mobileOpen.value = false;
+                    emit('close-mobile');
+                };
+                return { mobileOpen, toggleMobile, closeMenu };
+            },
+            template: `
+                <header class="fixed top-0 w-full bg-white/80 backdrop-blur-md shadow-sm z-50 transition-all duration-300">
+                    <div class="container mx-auto px-6 py-4 flex justify-between items-center flex-wrap">
+                        <a href="#" class="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Portofolio<span class="text-indigo-600">.</span></a>
+                        <nav class="space-x-6 text-gray-700 font-medium hidden md:block">
+                            <a v-for="sec in sections" :key="sec.id" :href="'#'+sec.id" class="hover:text-indigo-600 transition">{{ sec.label }}</a>
+                        </nav>
+                        <div class="md:hidden">
+                            <button @click="toggleMobile" class="text-gray-700 focus:outline-none text-2xl">
+                                <i :class="mobileOpen ? 'fas fa-times' : 'fas fa-bars'"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div v-if="mobileOpen" class="md:hidden bg-white/95 backdrop-blur-lg px-6 pt-2 pb-4 shadow-lg border-t border-gray-100">
+                        <div class="flex flex-col space-y-3">
+                            <a v-for="sec in sections" :key="sec.id" :href="'#'+sec.id" @click="closeMenu" class="py-2 text-gray-700 hover:text-indigo-600 font-medium">{{ sec.label }}</a>
+                        </div>
+                    </div>
+                </header>
+            `
+        };
+
+        // ==================== KOMPONEN HERO ====================
+        const Hero = {
+            props: ['profile'],
+            template: `
+                <section id="hero" class="min-h-screen flex items-center justify-center px-6 py-20 bg-gradient-to-br from-indigo-50 via-white to-purple-50">
+                    <div class="container mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
+                        <div class="flex-1 text-center md:text-left">
+                            <div class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-sm font-semibold mb-4">👋 Halo, Saya</div>
+                            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-gray-900">{{ profile.name }}</h1>
+                            <p class="text-2xl md:text-3xl font-medium text-indigo-600 mt-3">{{ profile.title }}</p>
+                            <p class="text-gray-600 mt-6 max-w-lg mx-auto md:mx-0">{{ profile.bio }}</p>
+                            <div class="mt-8 flex gap-4 justify-center md:justify-start">
+                                <a href="#contact" class="px-6 py-3 bg-indigo-600 text-white rounded-xl font-semibold shadow-lg hover:bg-indigo-700 transition transform hover:scale-105 inline-flex items-center gap-2">Hubungi Saya <i class="fas fa-arrow-right"></i></a>
+                                <a href="#skills" class="px-6 py-3 border border-indigo-300 text-indigo-700 rounded-xl font-semibold hover:bg-indigo-50 transition">Lihat Keahlian</a>
+                            </div>
+                        </div>
+                        <div class="flex-1 flex justify-center">
+                            <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-8 border-white shadow-2xl bg-gradient-to-tr from-indigo-200 to-purple-200 flex items-center justify-center">
+                                <i class="fas fa-user-astronaut text-8xl text-indigo-700 opacity-80"></i>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `
+        };
+
+        // ==================== KOMPONEN ABOUT ====================
+        const About = {
+            props: ['aboutText', 'location', 'stats'],
+            template: `
+                <section id="about" class="py-20 px-6 bg-white">
+                    <div class="container mx-auto max-w-5xl">
+                        <div class="text-center mb-12">
+                            <h2 class="text-4xl font-bold text-gray-800">Tentang <span class="text-indigo-600">Saya</span></h2>
+                            <div class="w-20 h-1 bg-indigo-500 mx-auto mt-3 rounded-full"></div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-12 items-start">
+                            <div class="bg-gray-50 p-6 rounded-2xl shadow-sm">
+                                <i class="fas fa-quote-left text-indigo-400 text-3xl mb-3"></i>
+                                <p class="text-gray-700 leading-relaxed text-lg">{{ aboutText }}</p>
+                                <div class="mt-6 flex items-center gap-3 text-indigo-600">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>{{ location }}</span>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div v-for="stat in stats" :key="stat.title" class="flex items-center gap-4 p-3 rounded-xl bg-indigo-50/40">
+                                    <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600"><i :class="stat.icon + ' text-xl'"></i></div>
+                                    <div><h3 class="font-bold">{{ stat.title }}</h3><p class="text-gray-600">{{ stat.desc }}</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `
+        };
+
+        // ==================== KOMPONEN PENDIDIKAN ====================
+        const Pendidikan = {
+            props: ['educationList'],
+            template: `
+                <section id="pendidikan" class="py-20 px-6 bg-gradient-to-b from-gray-50 to-white">
+                    <div class="container mx-auto max-w-5xl">
+                        <div class="text-center mb-12">
+                            <h2 class="text-4xl font-bold text-gray-800">Riwayat <span class="text-indigo-600">Pendidikan</span></h2>
+                            <div class="w-20 h-1 bg-indigo-500 mx-auto mt-3 rounded-full"></div>
+                        </div>
+                        <div class="relative border-l-4 border-indigo-200 ml-4 md:ml-8">
+                            <div v-for="(edu, idx) in educationList" :key="idx" class="mb-12 ml-6 relative">
+                                <div class="absolute -left-10 w-6 h-6 bg-indigo-500 rounded-full border-4 border-white shadow-md"></div>
+                                <div class="bg-white p-6 rounded-2xl shadow-md hover-lift transition-all">
+                                    <div class="flex flex-wrap justify-between items-start gap-2">
+                                        <h3 class="text-xl font-bold text-gray-800">{{ edu.degree }}</h3>
+                                        <span class="bg-indigo-100 text-indigo-700 text-sm font-semibold px-3 py-1 rounded-full">{{ edu.year }}</span>
+                                    </div>
+                                    <p class="text-indigo-600 font-medium mt-1"><i class="fas fa-university mr-2"></i>{{ edu.institution }}</p>
+                                    <p class="text-gray-600 mt-3">{{ edu.description }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `
+        };
+
+        // ==================== KOMPONEN SKILLS ====================
+        const Skills = {
+            props: ['skillsList'],
+            template: `
+                <section id="skills" class="py-20 px-6 bg-white">
+                    <div class="container mx-auto max-w-5xl">
+                        <div class="text-center mb-12">
+                            <h2 class="text-4xl font-bold text-gray-800">Keahlian & <span class="text-indigo-600">Teknologi</span></h2>
+                            <div class="w-20 h-1 bg-indigo-500 mx-auto mt-3 rounded-full"></div>
+                            <p class="text-gray-500 mt-4">Tools dan framework yang sering saya gunakan</p>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+                            <div v-for="skill in skillsList" :key="skill.name" class="skill-badge bg-gray-100 hover:bg-indigo-700 hover:text-white group p-5 rounded-2xl text-center transition-all cursor-default shadow-sm">
+                                <i :class="skill.icon + ' text-4xl mb-3 inline-block text-indigo-600 group-hover:text-white transition'"></i>
+                                <h3 class="font-semibold text-lg">{{ skill.name }}</h3>
+                                <p class="text-xs text-gray-500 group-hover:text-indigo-100">{{ skill.level }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `
+        };
+
+        // ==================== KOMPONEN CONTACT ====================
+        const Contact = {
+            props: ['contactEmail', 'phoneNumber', 'location', 'socialLinks'],
+            emits: ['submit-form'],
+            setup(props, { emit }) {
+                const formData = reactive({ name: '', email: '', message: '' });
+                const alertMsg = ref('');
+                const alertType = ref('success');
+                
+                const submitForm = () => {
+                    if (formData.name && formData.email && formData.message) {
+                        emit('submit-form', { ...formData });
+                        alertMsg.value = `✅ Terima kasih ${formData.name}, pesan Anda telah terkirim!`;
+                        alertType.value = 'success';
+                        formData.name = '';
+                        formData.email = '';
+                        formData.message = '';
+                        setTimeout(() => { alertMsg.value = ''; }, 4000);
+                    } else {
+                        alertMsg.value = '⚠️ Harap isi semua field sebelum mengirim.';
+                        alertType.value = 'error';
+                        setTimeout(() => { alertMsg.value = ''; }, 3000);
+                    }
+                };
+                
+                return { formData, alertMsg, alertType, submitForm };
+            },
+            template: `
+                <section id="contact" class="py-20 px-6 bg-indigo-50/30">
+                    <div class="container mx-auto max-w-4xl">
+                        <div class="text-center mb-10">
+                            <h2 class="text-4xl font-bold text-gray-800">Hubungi <span class="text-indigo-600">Saya</span></h2>
+                            <div class="w-20 h-1 bg-indigo-500 mx-auto mt-3 rounded-full"></div>
+                            <p class="text-gray-600 mt-4">Tertarik bekerja sama? Kirim pesan atau temui saya di sosial media</p>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="bg-white p-7 rounded-2xl shadow-md">
+                                <form @submit.prevent="submitForm" class="space-y-5">
+                                    <div>
+                                        <label class="block text-gray-700 font-medium mb-1">Nama Lengkap</label>
+                                        <input type="text" v-model="formData.name" required class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400 outline-none transition">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 font-medium mb-1">Email</label>
+                                        <input type="email" v-model="formData.email" required class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400 outline-none transition">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 font-medium mb-1">Pesan</label>
+                                        <textarea rows="4" v-model="formData.message" required class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400 outline-none transition"></textarea>
+                                    </div>
+                                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition shadow-md flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i> Kirim Pesan</button>
+                                    <p v-if="alertMsg" class="text-green-600 text-sm text-center bg-green-50 p-2 rounded-lg" :class="{'text-red-600 bg-red-50': alertType === 'error'}">{{ alertMsg }}</p>
+                                </form>
+                            </div>
+                            <div class="space-y-6">
+                                <div class="bg-white p-6 rounded-2xl shadow-md">
+                                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i class="fas fa-address-card text-indigo-500"></i> Kontak Langsung</h3>
+                                    <div class="space-y-3">
+                                        <p class="flex items-center gap-3"><i class="fas fa-envelope w-6 text-indigo-500"></i> <span>{{ contactEmail }}</span></p>
+                                        <p class="flex items-center gap-3"><i class="fab fa-whatsapp w-6 text-green-500"></i> <span>{{ phoneNumber }}</span></p>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-6 rounded-2xl shadow-md">
+                                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i class="fas fa-share-alt text-indigo-500"></i> Sosial Media</h3>
+                                    <div class="flex gap-6 flex-wrap">
+                                        <a :href="socialLinks.github" target="_blank" class="bg-gray-100 hover:bg-gray-200 p-3 rounded-full text-gray-700 hover:text-indigo-600 transition text-2xl"><i class="fab fa-github"></i></a>
+                                        <a :href="socialLinks.linkedin" target="_blank" class="bg-gray-100 hover:bg-gray-200 p-3 rounded-full text-gray-700 hover:text-indigo-600 transition text-2xl"><i class="fab fa-linkedin-in"></i></a>
+                                        <a :href="socialLinks.instagram" target="_blank" class="bg-gray-100 hover:bg-gray-200 p-3 rounded-full text-gray-700 hover:text-pink-500 transition text-2xl"><i class="fab fa-instagram"></i></a>
+                                        <a :href="socialLinks.twitter" target="_blank" class="bg-gray-100 hover:bg-gray-200 p-3 rounded-full text-gray-700 hover:text-sky-500 transition text-2xl"><i class="fab fa-twitter"></i></a>
+                                    </div>
+                                </div>
+                                <div class="bg-indigo-100/40 p-6 rounded-2xl text-center">
+                                    <i class="fas fa-map-pin text-indigo-500 text-2xl mb-2"></i>
+                                    <p class="text-gray-700">📍 {{ location }}</p>
+                                    <p class="text-sm text-gray-500 mt-2">Siap untuk remote / freelance / kolaborasi</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `
+        };
+
+        // ==================== KOMPONEN FOOTER ====================
+        const Footer = {
+            props: ['name'],
+            template: `
+                <footer class="bg-gray-900 text-white py-8 text-center">
+                    <div class="container mx-auto px-6">
+                        <p>&copy; 2025 {{ name }}. Dibuat dengan <i class="fas fa-heart text-red-400"></i> menggunakan Vue.js & Tailwind CSS (Component-based)</p>
+                    </div>
+                </footer>
+            `
+        };
+
+        // ==================== APP UTAMA (INDUK) ====================
+        const App = {
+            components: { Navbar, Hero, About, Pendidikan, Skills, Contact, Footer },
+            setup() {
+                // Data utama
+                const profile = reactive({
+                    name: 'Muhammad Rafi Pratama',
+                    title: 'Frontend Developer & UI Enthusiast',
+                    bio: 'Membangun pengalaman web modern, responsif, dan interaktif dengan kode yang bersih dan desain yang estetik.'
+                });
+
+                const aboutText = ref(`Saya seorang pengembang frontend yang berfokus pada Vue.js, Tailwind CSS, dan ekosistem JavaScript modern. 
+                Saya suka mengubah ide menjadi produk digital yang fungsional dan mudah digunakan. Selain coding, saya senang belajar teknologi baru, 
+                berbagi pengetahuan, dan berkontribusi pada open source. Saat ini saya terus mendalami composable architecture dan performa web.`);
+
+                const location = ref('Bandung, Indonesia');
+                const contactEmail = ref('hello.rafi@portfolio.com');
+                const phoneNumber = ref('+62 812 3456 7890');
+
+                // Stats untuk about
+                const stats = ref([
+                    { icon: 'fas fa-code', title: 'Pengalaman Koding', desc: '3+ tahun aktif mengembangkan web & aplikasi' },
+                    { icon: 'fas fa-rocket', title: 'Proyek Selesai', desc: '12+ proyek portofolio & kolaborasi' },
+                    { icon: 'fas fa-heart', title: 'Minat Utama', desc: 'Frontend, UI/UX, Vue.js & Tailwind' }
+                ]);
+
+                // Pendidikan
+                const educationList = ref([
+                    { degree: 'S1 Informatika', institution: 'Universitas Teknologi Digital', year: '2021 - 2025', description: 'IPK 3.85/4.00. Fokus: Pemrograman Web, UI/UX, Basis Data.' },
+                    { degree: 'Bootcamp Fullstack Web Developer', institution: 'Bangkit Academy & Dicoding', year: '2023', description: 'Pelatihan intensif JavaScript, React, Node.js, pengembangan end-to-end.' },
+                    { degree: 'SMA Unggulan', institution: 'SMA Negeri 1 Kota Bandung', year: '2018 - 2021', description: 'Jurusan IPA, aktif robotik & pengembangan website sekolah.' }
+                ]);
+
+                // Skills
+                const skillsList = ref([
+                    { name: 'Vue.js', icon: 'fab fa-vuejs', level: 'Lanjutan' },
+                    { name: 'Tailwind CSS', icon: 'fas fa-wind', level: 'Expert' },
+                    { name: 'JavaScript (ES6+)', icon: 'fab fa-js', level: 'Lanjutan' },
+                    { name: 'React.js', icon: 'fab fa-react', level: 'Menengah' },
+                    { name: 'HTML5 & CSS3', icon: 'fab fa-html5', level: 'Mumpuni' },
+                    { name: 'Git & Github', icon: 'fab fa-git-alt', level: 'Lanjutan' },
+                    { name: 'Figma', icon: 'fab fa-figma', level: 'Menengah' },
+                    { name: 'Node.js', icon: 'fab fa-node-js', level: 'Menengah' },
+                ]);
+
+                // Social Links
+                const socialLinks = reactive({
+                    github: 'https://github.com/rafipratama',
+                    linkedin: 'https://linkedin.com/in/rafipratama',
+                    instagram: 'https://instagram.com/rafi.porto',
+                    twitter: 'https://twitter.com/rafi_codes'
+                });
+
+                // Navigasi section
+                const sections = ref([
+                    { id: 'hero', label: 'Beranda' },
+                    { id: 'about', label: 'Tentang' },
+                    { id: 'pendidikan', label: 'Pendidikan' },
+                    { id: 'skills', label: 'Keahlian' },
+                    { id: 'contact', label: 'Kontak' }
+                ]);
+
+                // Handler submit contact (simulasi)
+                const handleContactSubmit = (formData) => {
+                    console.log('Pesan dari komponen contact:', formData);
+                    // Bisa ditambahkan integrasi API disini
+                };
+
+                return {
+                    profile,
+                    aboutText,
+                    location,
+                    contactEmail,
+                    phoneNumber,
+                    stats,
+                    educationList,
+                    skillsList,
+                    socialLinks,
+                    sections,
+                    handleContactSubmit
+                };
+            },
+            template: `
+                <div>
+                    <Navbar :sections="sections" />
+                    <main class="pt-20">
+                        <Hero :profile="profile" />
+                        <About :about-text="aboutText" :location="location" :stats="stats" />
+                        <Pendidikan :education-list="educationList" />
+                        <Skills :skills-list="skillsList" />
+                        <Contact 
+                            :contact-email="contactEmail" 
+                            :phone-number="phoneNumber" 
+                            :location="location"
+                            :social-links="socialLinks"
+                            @submit-form="handleContactSubmit"
+                        />
+                        <Footer :name="profile.name" />
+                    </main>
+                </div>
+            `
+        };
+
+        // Mount aplikasi Vue
+        createApp(App).mount('#app');
+    </script>
+</body>
+</html>
