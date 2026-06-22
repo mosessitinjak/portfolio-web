@@ -12,11 +12,10 @@
         <div 
           v-for="skill in skillsList" 
           :key="skill.name" 
-          class="skill-badge bg-gray-100 hover:bg-indigo-700 hover:text-white group p-5 rounded-2xl text-center transition-all cursor-default shadow-sm"
+          class="skill-badge bg-gray-100 hover:bg-indigo-700 hover:text-white group p-10 rounded-2xl text-center transition-all cursor-default shadow-sm"
         >
           <i :class="skill.icon + ' text-4xl mb-3 inline-block text-indigo-600 group-hover:text-white transition'"></i>
           <h3 class="font-semibold text-lg">{{ skill.name }}</h3>
-          <p class="text-xs text-gray-500 group-hover:text-indigo-100">{{ skill.level }}</p>
         </div>
       </div>
     </div>

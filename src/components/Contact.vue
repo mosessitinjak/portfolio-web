@@ -86,25 +86,11 @@
                 <i class="fab fa-github"></i>
               </a>
               <a 
-                :href="socialLinks.linkedin" 
-                target="_blank" 
-                class="bg-gray-100 hover:bg-gray-200 p-3 rounded-full text-gray-700 hover:text-indigo-600 transition text-2xl"
-              >
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a 
                 :href="socialLinks.instagram" 
                 target="_blank" 
                 class="bg-gray-100 hover:bg-gray-200 p-3 rounded-full text-gray-700 hover:text-pink-500 transition text-2xl"
               >
                 <i class="fab fa-instagram"></i>
-              </a>
-              <a 
-                :href="socialLinks.twitter" 
-                target="_blank" 
-                class="bg-gray-100 hover:bg-gray-200 p-3 rounded-full text-gray-700 hover:text-sky-500 transition text-2xl"
-              >
-                <i class="fab fa-twitter"></i>
               </a>
             </div>
           </div>

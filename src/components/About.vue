@@ -7,7 +7,7 @@
         </h2>
         <div class="w-20 h-1 bg-indigo-500 mx-auto mt-3 rounded-full"></div>
       </div>
-      <div class="grid md:grid-cols-2 gap-12 items-start">
+      <div class="flex flex-col gap-8">
         <div class="bg-gray-50 p-6 rounded-2xl shadow-sm">
           <i class="fas fa-quote-left text-indigo-400 text-3xl mb-3"></i>
           <p class="text-gray-700 leading-relaxed text-lg">{{ aboutText }}</p>
@@ -16,11 +16,11 @@
             <span>{{ location }}</span>
           </div>
         </div>
-        <div class="space-y-4">
+        <div class="flex gap-8">
           <div 
             v-for="stat in stats" 
             :key="stat.title" 
-            class="flex items-center gap-4 p-3 rounded-xl bg-indigo-50/40"
+            class="flex-1 flex items-center gap-4 p-3 rounded-xl bg-indigo-50/40"
           >
             <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600">
               <i :class="stat.icon + ' text-xl'"></i>

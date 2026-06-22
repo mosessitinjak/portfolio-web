@@ -5,6 +5,7 @@
       <Hero :profile="profile" />
       <About :about-text="aboutText" :location="location" :stats="stats" />
       <Pendidikan :education-list="educationList" />
+      <Certificate :certificatesList="myCertificates" />
       <Skills :skills-list="skillsList" />
       <Contact 
         :contact-email="contactEmail" 
@@ -24,9 +25,14 @@ import Navbar from './components/Navbar.vue'
 import Hero from './components/Hero.vue'
 import About from './components/About.vue'
 import Pendidikan from './components/Pendidikan.vue'
+import Certificate from './components/Certificate.vue'
 import Skills from './components/Skills.vue'
 import Contact from './components/Contact.vue'
 import Footer from './components/Footer.vue'
+
+import python from './assets/sertifikat/python.png'
+import microsoft from './assets/sertifikat/microsoft.png'
+import brainstorm from './assets/sertifikat/brainstorm.jpeg'
 
 // Data profil
 const profile = reactive({
@@ -56,7 +62,7 @@ const educationList = ref([
     degree: 'S1 Informatika', 
     institution: 'Universitas Satya Terra Bhinneka', 
     year: '2025- Sekarang', 
-    description: 'IPK 3.45/4.00. Fokus: Pemrograman Web, UI/UX, Basis Data.' 
+    description: 'IPK 3.45/4.00. Fokus: Pemrograman Web, Basis Data.' 
   },
   { 
     degree: 'SMA', 
@@ -77,25 +83,45 @@ const educationList = ref([
   }
 ])
 
+// Sertifikat
+const myCertificates = [
+  {
+    title: "Introduction to Python",
+    issuer: "sololearn",
+    year: "2025",
+    img: python,
+  },
+  {
+    title: "Brainstorm with AI",
+    issuer: "sololearn",
+    year: "2025",
+    img: brainstorm,
+  },
+  {
+    title: "Microsoft Office",
+    issuer: "prima maju",
+    year: "2025",
+    img: microsoft,
+  }
+]
+
 
 // Skills
 const skillsList = ref([
-  { name: 'Vue.js', icon: 'fab fa-vuejs', level: 'Lanjutan' },
-  { name: 'Tailwind CSS', icon: 'fas fa-wind', level: 'Expert' },
-  { name: 'JavaScript (ES6+)', icon: 'fab fa-js', level: 'Lanjutan' },
-  { name: 'React.js', icon: 'fab fa-react', level: 'Menengah' },
-  { name: 'HTML5 & CSS3', icon: 'fab fa-html5', level: 'Mumpuni' },
-  { name: 'Git & Github', icon: 'fab fa-git-alt', level: 'Lanjutan' },
-  { name: 'Figma', icon: 'fab fa-figma', level: 'Menengah' },
-  { name: 'Node.js', icon: 'fab fa-node-js', level: 'Menengah' },
+  { name: 'HTML5 & CSS3', icon: 'fab fa-html5' },
+  { name: 'JavaScript (ES6+)', icon: 'fab fa-js' },
+  { name: 'Tailwind CSS', icon: 'fas fa-wind' },
+  { name: 'Vue.js', icon: 'fab fa-vuejs' },
+  { name: 'Microsoft Office', icon: 'fas fa-file-excel' },
+  { name: 'Git & Github', icon: 'fab fa-git-alt' },
+  { name: 'Figma', icon: 'fab fa-figma' },
+  { name: 'Python', icon: 'fab fa-python' },
 ])
 
 // Social Links
 const socialLinks = reactive({
   github: 'https://github.com/mosessitinjak',
-  linkedin: 'https://linkedin.com/in/rafipratama',
   instagram: 'https://www.instagram.com/moses.sitinjak.3?igsh=MThobjVhc2VncDg5ag==',
-  twitter: 'https://twitter.com/rafi_codes'
 })
 
 // Navigasi section
@@ -103,6 +129,7 @@ const sections = ref([
   { id: 'hero', label: 'Beranda' },
   { id: 'about', label: 'Tentang' },
   { id: 'pendidikan', label: 'Pendidikan' },
+  { id: 'certificate', label: 'Sertifikat' },
   { id: 'skills', label: 'Keahlian' },
   { id: 'contact', label: 'Kontak' }
 ])
